@@ -1,0 +1,18 @@
+__pycache__/
+*.py[cod]
+*.pyo
+
+# 本地运行记录
+煎煮记录/
+record_summary.csv
+TASK-*.json
+
+# 系统和编辑器文件
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# 大文件建议不要直接提交到普通 Git 仓库
+*.mp4
+*.zip
