@@ -32,7 +32,6 @@ TXT_OK = "#6EE7A8"
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 RECORD_DIR = os.path.join(BASE_DIR, "煎煮记录")
-ASSET_DIR = os.path.abspath(os.path.join(BASE_DIR, "..", "docs", "images"))
 os.makedirs(RECORD_DIR, exist_ok=True)
 
 
@@ -758,26 +757,6 @@ def make_status_card(parent, title, var_name, status_vars, width=20):
     return card
 
 
-def load_preview_image(filename, max_width=330, max_height=190):
-    image_path = os.path.join(ASSET_DIR, filename)
-    image = tk.PhotoImage(file=image_path)
-    scale = max(1, int(max(image.width() / max_width, image.height() / max_height)))
-    return image.subsample(scale, scale)
-
-
-def make_image_preview(parent, title, filename):
-    card = tk.Frame(parent, bg=BG_SOFT, highlightbackground=BORDER, highlightthickness=1)
-    tk.Label(card, text=title, bg=BG_SOFT, fg=TXT_MAIN, font=("Arial", 10, "bold")).pack(anchor="w", padx=10, pady=(8, 4))
-    try:
-        image = load_preview_image(filename)
-        image_label = tk.Label(card, image=image, bg=BG_SOFT)
-        image_label.image = image
-        image_label.pack(fill=tk.BOTH, expand=True, padx=10, pady=(0, 10))
-    except tk.TclError:
-        tk.Label(card, text="Image unavailable", bg=BG_SOFT, fg=TXT_SUB, font=("Arial", 10)).pack(padx=10, pady=(0, 10))
-    return card
-
-
 def create_gui():
     root = tk.Tk()
     root.title("AI辅助中药标准化煎煮系统 原型演示版")
@@ -875,17 +854,6 @@ def create_gui():
     result_text.pack(fill=tk.BOTH, expand=True, padx=12, pady=(0, 12))
     result_text.insert(tk.END, "等待输入处方后生成方案说明。")
     result_text.config(state=tk.DISABLED)
-
-    image_panel = make_panel(right, "项目图示")
-    image_panel.pack(fill=tk.X, pady=(14, 0))
-
-    image_grid = tk.Frame(image_panel, bg=BG_PANEL)
-    image_grid.pack(fill=tk.X, padx=12, pady=(0, 12))
-
-    make_image_preview(image_grid, "系统总体架构图", "system-architecture.png").grid(row=0, column=0, sticky="nsew", padx=(0, 7))
-    make_image_preview(image_grid, "主界面截图", "app-screenshot.png").grid(row=0, column=1, sticky="nsew", padx=(7, 0))
-    image_grid.grid_columnconfigure(0, weight=1)
-    image_grid.grid_columnconfigure(1, weight=1)
 
     log_panel = make_panel(right, "运行日志")
     log_panel.pack(fill=tk.BOTH, expand=True, pady=(14, 0))
